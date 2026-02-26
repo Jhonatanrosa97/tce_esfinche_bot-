@@ -1,0 +1,92 @@
+================================================================================
+  BOT TCE E-SFINGE v1.0.0
+  INFORMACOES SOBRE O PRODUTO
+================================================================================
+
+SOBRE O BOT
+===========
+Robô automatizado que coleta dados de municípios do TCE E-Sfinge pela internet.
+Realiza login automático em https://www.tce.sc.gov.br/esfinge/
+Processa até 295 cidades em 3-6 horas (modo rápido).
+Atualiza planilha Google Sheets em tempo real com os dados coletados.
+
+
+DESENVOLVEDOR
+=============
+Nome Completo: Jhonatan Rosa
+Empresa: Betha Sistemas
+Email Comercial: Jhonatan.oliveira@betha.com.br
+Email Pessoal: Jhonatan_btm@hotmail.com
+
+
+FEATURES PRINCIPAIS
+===================
+✓ Interface web intuitiva (no navegador)
+✓ Automação completa de login e navegação
+✓ Suporte a 295 municípios de Santa Catarina
+✓ Integração com Google Sheets (atualização automática)
+✓ Modo rápido (~3-6h) e seguro (~12-18h)
+✓ Configuração personalizável (datas, cidades, velocidade)
+✓ Logs detalhados de execução
+✓ Instalador Windows profissional
+
+
+TECNOLOGIAS UTILIZADAS
+======================
+- Python 3.13 (Backend)
+- Flask (Web Framework)
+- Selenium (Automação Web)
+- Google Sheets API (gspread)
+- Chrome WebDriver (Navegação)
+- PyInstaller (Empacotamento)
+- INNO Setup (Instalador)
+- HTML5 / CSS3 / JavaScript (Frontend)
+
+
+REQUISITOS
+==========
+- Windows 10 ou 11 (64-bit)
+- Google Chrome instalado
+- 4GB RAM mínimo
+- Conexão de internet estável
+- Credenciais TCE (login de prefeitura)
+
+
+LICENCA
+=======
+© 2026 Jhonatan Rosa - Todos os direitos reservados.
+
+Este software é propriedade intelectual de Jhonatan Rosa.
+Uso não autorizado ou reprodução é proibido.
+
+
+SUPORTE E CONTATO
+=================
+Para dúvidas, bugs, ou solicitações de funcionalidades:
+
+Email Comercial: Jhonatan.oliveira@betha.com.br
+Email Pessoal: Jhonatan_btm@hotmail.com
+WhatsApp: (Entre em contato por email para obter)
+
+
+HISTORICO DE VERSOES
+====================
+v1.0.0 (Fevereiro 2026)
+  - Lançamento inicial
+  - Interface web completa
+  - Suporte a 295 cidades
+  - Integração Google Sheets
+  - Installer Windows profissional
+
+
+AGRADECIMENTOS
+==============
+- Betha Sistemas (empresa)
+- Desenvolvimento todo feito em Python
+- Comunidade open source (Flask, Selenium, etc)
+
+
+================================================================================
+Desenvolvido com ❤️ por Jhonatan Rosa
+© 2026 - Todos os direitos reservados
+================================================================================

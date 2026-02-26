@@ -1,0 +1,30 @@
+ARQUIVOS PRONTOS PARA CLIENTE
+=============================
+
+📦 MANDAR ISSO PRO CLIENTE:
+   BotTCE-Setup.exe (44 MB)
+
+Pronto! Só isso!
+
+Cliente faz:
+1. Clique 2x em BotTCE-Setup.exe
+2. Escolhe pasta para instalar
+3. Clica "Instalar"
+4. Pronto!
+
+Interface abre em http://localhost:5000
+Tudo configurável sem terminal.
+
+
+LOCALIZACAO DOS ARQUIVOS
+========================
+C:/Users/jhonatan.oliveira/Documents/tce_esfinche_bot/dist/
+  - BotTCE-Setup.exe  (ESTE!)
+  - BotTCE.exe        (opcional)
+
+
+INSTRUCOES ADICIONAIS PARA CLIENTE (OPCIONAL):
+  - README.txt          (guia simples)
+  - GUIA_CLIENTE.md     (guia detalhado)
+
+.

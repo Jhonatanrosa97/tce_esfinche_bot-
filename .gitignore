@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+*.egg
+*.egg-info/
+.installed.cfg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-workspace
+.sublime-project
+
+# PyInstaller & Build
+launcher.spec
+launcher.spec.local
+*.manifest
+build/launcher/
+build/dist/
+
+# Credentials & Secrets (IMPORTANTE: Nunca fazer push!)
+tcebot-*.json
+auth_token.json
+*.credentials
+config.json
+credentials.json
+.env
+.env.local
+secrets/
+token.json
+
+# Logs & Debug
+logs/
+*.log
+debug.log
+DEBUG_*.md
+
+# Screenshots & Temporary Files
+screenshots/
+temp/
+tmp/
+*.png
+*.jpg
+*.jpeg
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.lnk
+.directory
+
+# INNO Setup
+Output/
+BotTCE-Setup.exe
+*.iss.bak
+
+# Editor Backups
+*.swp
+*.swo
+*~
+.#*
+.DS_Store

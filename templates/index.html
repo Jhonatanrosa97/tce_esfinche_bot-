@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot TCE E-Sfinge 🤖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-save {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-run {
+            background: #48bb78;
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-run:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-test {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-test:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(66, 153, 225, 0.4);
+        }
+
+        .btn-close {
+            background: #e53e3e !important;
+            color: white;
+        }
+
+        .btn-close:hover {
+            background: #c53030 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.4);
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .logs {
+            background: #f7f7f7;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .log-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .log-item:hover {
+            background: #efefef;
+        }
+
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        .log-date {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status.running {
+            background: #48bb78;
+            animation: pulse 1s infinite;
+        }
+
+        .status.finished {
+            background: #4299e1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .format-hint {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row,
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-run {
+                grid-column: auto;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Bot TCE E-Sfinge</h1>
+            <p>Automação de atualização de status de cidades</p>
+        </div>
+
+        <div class="content">
+            <!-- Alertas -->
+            <div id="alert" class="alert"></div>
+
+            <!-- Configuração de Período -->
+            <div class="section">
+                <h2>📅 Período de Busca</h2>
+
+                <div class="info-box">
+                    ℹ️ Selecione o período de meses que deseja processar. O bot coletará dados de todas as cidades neste intervalo.
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mesInicio">Mês Inicial:</label>
+                        <input type="text" id="mesInicio" placeholder="MM/YYYY" value="05/2025">
+                        <div class="format-hint">Formato: MM/YYYY (ex: 05/2025)</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mesFim">Mês Final:</label>
+                        <input type="text" id="mesFim" placeholder="MM/YYYY" value="12/2025">
+                        <div class="format-hint">Formato: MM/YYYY (ex: 12/2025)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuração de Execução -->
+            <div class="section">
+                <h2>⚙️ Configuração de Execução</h2>
+
+                <div class="form-group">
+                    <label for="cidadeEspecifica">🔍 Pesquisar Cidade Específica (opcional):</label>
+                    <input type="text" id="cidadeEspecifica" placeholder="Ex: Abdon Batista, Aceguá, etc." autocomplete="off">
+                    <div id="cidadesSugestoes" style="max-height: 150px; overflow-y: auto; display: none; background: white; border: 1px solid #ddd; border-top: none; border-radius: 0 0 6px 6px; margin-top: -8px; position: absolute; width: 320px; z-index: 100;"></div>
+                    <div class="format-hint">⚡ Deixe em branco para processar todas as cidades</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxCidades">Máximo de Cidades (em ordem alfabética):</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <select id="maxCidades" onchange="toggleCustomCidades()">
+                            <option value="null">✓ Todas (295 cidades)</option>
+                            <option value="10">10 cidades</option>
+                            <option value="20">20 cidades</option>
+                            <option value="50">50 cidades</option>
+                            <option value="100">100 cidades</option>
+                            <option value="custom">Outro número...</option>
+                        </select>
+                        <input type="number" id="customCidades" placeholder="Digite o número" min="1" max="295" style="display: none;">
+                    </div>
+                    <div class="format-hint">As cidades serão processadas em ordem alfabética</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="fastMode" checked>
+                        <label for="fastMode" style="margin-bottom: 0;">
+                            Modo Rapido (mais veloz, menos delays)
+                        </label>
+                    </div>
+                    <div class="format-hint">
+                        OK Rapido (~3-6h para 295 cidades) |
+                        Nao Rapido (~12-18h para 295 cidades)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuração Google Sheets -->
+            <div class="section">
+                <h2>Google Sheets</h2>
+
+                <div class="form-group">
+                    <label for="spreadsheetId">ID da Planilha Google Sheets:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 120px; gap: 10px;">
+                        <input type="text" id="spreadsheetId" placeholder="1ABC2DEF3GHI..." value="">
+                        <button type="button" class="btn-test" onclick="testarPlanilha()" style="padding: 10px 15px; font-size: 14px;">🔍 Testar</button>
+                    </div>
+                    <div class="format-hint">Encontre o ID em: docs.google.com/spreadsheets/d/[ESTE_ID]/edit</div>
+                    <div id="planilhaStatus" style="margin-top: 10px; padding: 10px; border-radius: 6px; display: none; font-size: 14px;"></div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="buttons">
+                <button class="btn-save" onclick="salvarConfig()">💾 Salvar Configuração</button>
+                <button class="btn-run" onclick="rodarAgora()">▶️ Rodar Bot Agora</button>
+                <button class="btn-close" onclick="fecharBot()" style="background: #e53e3e; grid-column: 1 / -1; margin-top: 10px;">❌ Fechar Bot</button>
+            </div>
+
+            <!-- Últimos Logs -->
+            <div class="section" style="margin-top: 30px;">
+                <h2>📋 Últimas Execuções</h2>
+                <div id="logsContainer" class="logs">
+                    <div style="padding: 20px; text-align: center; color: #999;">
+                        Carregando logs...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Lista de cidades Betha
+        const CIDADES_SC = ["Abdon Batista","Aceguá","Agua Doce","Aguas de Chapecó","Aguas Mornas","Alfredo Wagner","Antonia","Anitapolis","Aracariguama","Ararangua","Aratuba","Araujo","Arcozelo","Areia","Areias","Arequinina","Arlindo Konder","Armacao","Arroio Triunfo","Arvoredo","Ascurra","Atalanta","Ateó","Auba","Augusto Eschenbach","Aulives","Aurora","Auxires","Balneario Arroio do Silva","Balneario Barra do Sul","Balneario Camboriú","Balneario Gaivota","Balneario Picarras","Bandeirante","Bananal","Bandeira do Sul"];
+        
+                // Mostrar/esconder campo customizado de cidades
+        function toggleCustomCidades() {
+            const select = document.getElementById('maxCidades');
+            const customInput = document.getElementById('customCidades');
+            if (select.value === 'custom') {
+                customInput.style.display = 'block';
+                customInput.focus();
+            } else {
+                customInput.style.display = 'none';
+            }
+        }
+
+
+        // Função para normalizar acentos
+        function normalizarTexto(texto) {
+            return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        // Autocomplete de cidades ao digitar
+        function configurarAutocompleteCidades() {
+            const input = document.getElementById('cidadeEspecifica');
+            const sugDiv = document.getElementById('cidadesSugestoes');
+            if (!input) return;
+            
+            input.addEventListener('input', function(e) {
+                const val = e.target.value.trim();
+                if (val.length < 1) { sugDiv.style.display = 'none'; return; }
+                const valNormalizado = normalizarTexto(val);
+                const filtered = CIDADES_SC.filter(c => normalizarTexto(c).startsWith(valNormalizado)).slice(0, 10);
+                if (filtered.length === 0) { sugDiv.style.display = 'none'; return; }
+                sugDiv.innerHTML = filtered.map(c => `<div onclick="selecionarCidade('${c}')" style="padding: 10px 15px; cursor: pointer;" onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background='white'">${c}</div>`).join('');
+                sugDiv.style.display = 'block';
+            });
+            document.addEventListener('click', function(e) { if (e.target.id !== 'cidadeEspecifica') sugDiv.style.display = 'none'; });
+        }
+        
+        function selecionarCidade(cidade) {
+            document.getElementById('cidadeEspecifica').value = cidade;
+            document.getElementById('cidadesSugestoes').style.display = 'none';
+        }
+
+                // Carregar última configuração
+        function carregarConfig() {
+            fetch('/api/config')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.datas) {
+                        document.getElementById('mesInicio').value = data.datas.mes_inicio || '05/2025';
+                        document.getElementById('mesFim').value = data.datas.mes_fim || '12/2025';
+                    }
+                    if (data.execucao) {
+                        const maxCidades = data.execucao.max_cidades;
+                        const selectElement = document.getElementById('maxCidades');
+                        
+                        if (maxCidades === null) {
+                            selectElement.value = 'null';
+                        } else if ([10, 20, 50, 100].includes(maxCidades)) {
+                            selectElement.value = maxCidades.toString();
+                        } else {
+                            selectElement.value = 'custom';
+                            document.getElementById('customCidades').value = maxCidades;
+                            toggleCustomCidades();
+                        }
+                        
+                        document.getElementById('fastMode').checked = data.execucao.fast_mode !== false;
+                        
+                        if (data.execucao.cidade_especifica) {
+                            document.getElementById('cidadeEspecifica').value = data.execucao.cidade_especifica;
+                        }
+                    }
+                    if (data.google_sheets) {
+                        document.getElementById('spreadsheetId').value = data.google_sheets.spreadsheet_id || '';
+                    }
+                    carregarLogs();
+                    configurarAutocompleteCidades();
+                });
+        }
+
+        // Salvar configuração e retornar Promise
+        function salvarConfigAsync() {
+            const mesInicio = document.getElementById('mesInicio').value.trim();
+            const mesFim = document.getElementById('mesFim').value.trim();
+            const selectValue = document.getElementById('maxCidades').value;
+            let maxCidades = null;
+            
+            if (selectValue === 'null') {
+                maxCidades = null;
+            } else if (selectValue === 'custom') {
+                const customValue = parseInt(document.getElementById('customCidades').value);
+                if (!customValue || customValue < 1 || customValue > 295) {
+                    mostrarAlerta('Digite um número entre 1 e 295', 'error');
+                    return Promise.reject('Número de cidades inválido');
+                }
+                maxCidades = customValue;
+            } else {
+                maxCidades = parseInt(selectValue);
+            }
+            
+            const fastMode = document.getElementById('fastMode').checked;
+            const spreadsheetId = document.getElementById('spreadsheetId').value.trim();
+
+            // Validação básica
+            if (!mesInicio.match(/^\d{2}\/\d{4}$/)) {
+                mostrarAlerta('Formato invalido para mes inicial (use MM/YYYY)', 'error');
+                return Promise.reject('Formato de mês inválido');
+            }
+            if (!mesFim.match(/^\d{2}\/\d{4}$/)) {
+                mostrarAlerta('Formato invalido para mes final (use MM/YYYY)', 'error');
+                return Promise.reject('Formato de mês inválido');
+            }
+
+            const cidadeEspecifica = document.getElementById('cidadeEspecifica').value.trim();
+            
+            const payload = {
+                datas: {
+                    mes_inicio: mesInicio,
+                    mes_fim: mesFim
+                },
+                execucao: {
+                    max_cidades: maxCidades,
+                    fast_mode: fastMode,
+                    cidade_especifica: cidadeEspecifica
+                },
+                google_sheets: {
+                    spreadsheet_id: spreadsheetId
+                }
+            };
+
+            return fetch('/api/config', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+                .then(r => {
+                    console.log('[SAVE] Status:', r.status);
+                    return r.json().then(data => {
+                        console.log('[SAVE] Response:', data);
+                        return { status: r.status, data: data };
+                    });
+                })
+                .then(response => {
+                    if (response.status === 200 && response.data.status === 'ok') {
+                        console.log('[SAVE] ✅ Sucesso!');
+                        mostrarAlerta('[OK] Configuracao salva com sucesso!', 'success');
+                        return Promise.resolve(response.data);
+                    } else {
+                        const errMsg = response.data.message || 'Erro desconhecido';
+                        console.log('[SAVE] ❌ Erro:', errMsg);
+                        mostrarAlerta('[ERRO] Erro ao salvar: ' + errMsg, 'error');
+                        return Promise.reject(errMsg);
+                    }
+                })
+                .catch(e => {
+                    console.error('[SAVE] Erro de conexão:', e);
+                    mostrarAlerta('[ERRO] Erro: ' + e.message, 'error');
+                    return Promise.reject(e);
+                });
+        }
+
+        // Salvar configuração (para o botão)
+        function salvarConfig() {
+            salvarConfigAsync();
+        }
+
+        // Testar conexão com planilha
+        function testarPlanilha() {
+            const spreadsheetId = document.getElementById('spreadsheetId').value.trim();
+            const statusDiv = document.getElementById('planilhaStatus');
+            
+            if (!spreadsheetId) {
+                statusDiv.style.display = 'block';
+                statusDiv.style.background = '#fed7d7';
+                statusDiv.style.color = '#c53030';
+                statusDiv.style.border = '1px solid #fc8181';
+                statusDiv.textContent = '❌ Digite o ID da planilha primeiro!';
+                return;
+            }
+            
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = '#e6fffa';
+            statusDiv.style.color = '#234e52';
+            statusDiv.style.border = '1px solid #81e6d9';
+            statusDiv.textContent = '✋ Testando conexão...';
+            
+            console.log('[TESTE] Testando planilha:', spreadsheetId);
+            
+            fetch('/api/testar-planilha', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ spreadsheet_id: spreadsheetId })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    console.log('[TESTE] Resposta:', data);
+                    statusDiv.style.display = 'block';
+                    if (data.status === 'ok') {
+                        statusDiv.style.background = '#c6f6d5';
+                        statusDiv.style.color = '#22543d';
+                        statusDiv.style.border = '1px solid #9ae6b4';
+                        statusDiv.textContent = '✅ ' + data.message;
+                    } else {
+                        statusDiv.style.background = '#fed7d7';
+                        statusDiv.style.color = '#c53030';
+                        statusDiv.style.border = '1px solid #fc8181';
+                        statusDiv.textContent = '❌ ' + data.message;
+                    }
+                })
+                .catch(e => {
+                    console.error('[TESTE] Erro:', e);
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.background = '#fed7d7';
+                    statusDiv.style.color = '#c53030';
+                    statusDiv.style.border = '1px solid #fc8181';
+                    statusDiv.textContent = '❌ Erro ao testar: ' + e.message;
+                });
+        }
+
+        // Rodar bot agora
+        function rodarAgora() {
+            if (!confirm('Deseja rodar o bot agora? Ele abrirá uma janela do Chrome.')) {
+                return;
+            }
+
+            // Salvar config ANTES de rodar e aguardar conclusão
+            salvarConfigAsync()
+                .then(() => {
+                    // Só depois que salvou, rodar o bot
+                    fetch('/api/rodar-agora', { method: 'POST' })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data.status === 'ok') {
+                                mostrarAlerta('✅ Bot iniciado! Veja o Chrome se abrindo...', 'success');
+                            } else {
+                                mostrarAlerta('❌ Erro ao iniciar: ' + data.message, 'error');
+                            }
+                        })
+                        .catch(e => mostrarAlerta('❌ Erro: ' + e.message, 'error'));
+                })
+                .catch(err => {
+                    mostrarAlerta('❌ Não foi possível salvar a configuração. Verifique os valores.', 'error');
+                });
+        }
+
+        // Fechar bot
+        function fecharBot() {
+            if (!confirm('Tem certeza que deseja fechar o bot? A interface será encerrada.')) {
+                return;
+            }
+
+            console.log('[FECHAR] Enviando solicitação para encerrar bot...');
+            fetch('/api/fechar-bot', { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    console.log('[FECHAR] ✅ Bot encerrado com sucesso!');
+                    mostrarAlerta('✅ Bot encerrado! Até logo! 👋', 'success');
+                    // Fechar a aba/janela após 1 segundo
+                    setTimeout(() => {
+                        window.close();
+                    }, 1000);
+                })
+                .catch(e => {
+                    console.error('[FECHAR] ❌ Erro:', e);
+                    mostrarAlerta('❌ Erro ao encerrar: ' + e.message, 'error');
+                });
+        }
+
+        // Carregar logs
+        function carregarLogs() {
+            fetch('/api/logs')
+                .then(r => r.json())
+                .then(logs => {
+                    const container = document.getElementById('logsContainer');
+                    
+                    if (logs.length === 0) {
+                        container.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">Nenhum log encontrado</div>';
+                        return;
+                    }
+
+                    let html = '';
+                    logs.forEach(log => {
+                        const data = new Date(log.data * 1000).toLocaleString('pt-BR');
+                        html += `
+                            <div class="log-item" onclick="verLog('${log.nome}')">
+                                <span class="status finished"></span>
+                                <strong>${log.nome}</strong>
+                                <div class="log-date">${data}</div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                });
+        }
+
+        // Ver conteúdo do log
+        function verLog(filename) {
+            fetch(`/api/log/${filename}`)
+                .then(r => r.json())
+                .then(data => {
+                    const conteudo = data.conteudo || data.erro;
+                    alert('Log: ' + filename + '\n\n' + conteudo.substring(0, 500) + '...');
+                });
+        }
+
+        // Mostrar alerta
+        function mostrarAlerta(msg, tipo) {
+            const alert = document.getElementById('alert');
+            alert.textContent = msg;
+            alert.className = `alert ${tipo} show`;
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        // Carregar ao abrir a página
+        carregarConfig();
+
+        // Recarregar logs a cada 30 segundos
+        setInterval(carregarLogs, 30000);
+    </script>
+
+    <!-- Footer -->
+    <footer style="margin-top: 50px; padding: 30px 20px; border-top: 2px solid #667eea; background: #f8f9fa; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h3 style="color: #333; margin-bottom: 10px;">Bot TCE E-Sfinge v1.0.0</h3>
+            <p style="color: #666; margin: 5px 0; font-size: 14px;">
+                <strong>Desenvolvido por:</strong> Jhonatan Rosa
+            </p>
+            <p style="color: #666; margin: 5px 0; font-size: 14px;">
+                <strong>Email Comercial:</strong> <a href="mailto:Jhonatan.oliveira@betha.com.br" style="color: #667eea; text-decoration: none;">Jhonatan.oliveira@betha.com.br</a>
+            </p>
+            <p style="color: #666; margin: 5px 0; font-size: 14px;">
+                <strong>Suporte:</strong> <a href="mailto:Jhonatan_btm@hotmail.com" style="color: #667eea; text-decoration: none;">Jhonatan_btm@hotmail.com</a>
+            </p>
+            <p style="color: #999; margin-top: 15px; font-size: 12px;">
+                © 2026 Jhonatan Rosa - Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+================================================================================
+  GUIA DE PLANILHAS GOOGLE SHEETS
+  Bot TCE E-Sfinge v1.0.0
+================================================================================
+
+RESUMO RAPIDO
+=============
+
+✓ MESMA conta de serviço (email) para TODAS as planilhas
+✓ ID DIFERENTE = Planilha DIFERENTE
+✓ Original e Cópia são PERMANENTEMENTE SEPARADAS
+✓ Botão "🔍 Testar" valida conexão antes de usar
+
+
+ARQUITETURA DE PLANILHAS
+=======================
+
+┌─────────────────────────────────────────────────────────┐
+│ Conta de Serviço (tcebot-*.json)                        │
+│ Email: tcebot@seu-dominio.com                           │
+│ Compartilhado globalmente para TODAS planilhas          │
+└─────────────────────────────────────────────────────────┘
+                           │
+       ┌───────────────────┼───────────────────┐
+       │                   │                   │
+       ▼                   ▼                   ▼
+   ID_TESTE          ID_PRODUCAO         ID_OUTROS
+   (Teste)           (Original)          (Arquivos)
+
+
+COMO FUNCIONA
+=============
+
+1. UMA conta de serviço (tcebot-*.json)
+   - Pode acessar MÚLTIPLAS planilhas
+   - Compartilhada com você via email
+   - Armazenada localmente no instalador
+
+2. MUITOS IDs diferentes
+   - Cada ID aponta para UMA planilha
+   - Você controla qual usar via interface
+   - Muda de ID = Muda de planilha
+
+
+PLANILHA DE TESTE vs ORIGINAL
+==============================
+
+Quando você tem:
+┌──────────────────────────────────────┐
+│ Planilha Teste                       │
+│ ID: 1ABC2DEF3GHI456JKL789MNO         │
+└──────────────────────────────────────┘
+                │
+        (Compartilhada com tcebot@betha.com.br)
+                │
+        ▼ (Bot usa ESTE ID) ▼
+    ATUALIZA APENAS PLANILHA TESTE
+                │
+┌──────────────────────────────────────┐
+│ Planilha Original                    │
+│ ID: 9XYZ8WVU7TSR654QPN321OLK         │
+│ NÃO É ALTERADA!                      │
+└──────────────────────────────────────┘
+
+
+E quando você muda para Original:
+┌──────────────────────────────────────┐
+│ Planilha Teste                       │
+│ ID: 1ABC2DEF3GHI456JKL789MNO         │
+│ NÃO É ALTERADA!                      │
+└──────────────────────────────────────┘
+
+        ▼ (Bot usa ESTE ID AGORA) ▼
+┌──────────────────────────────────────┐
+│ Planilha Original                    │
+│ ID: 9XYZ8WVU7TSR654QPN321OLK         │
+│ COMEÇA A SER ATUALIZADA              │
+└──────────────────────────────────────┘
+
+
+VALIDAÇÃO DE ACESSO
+===================
+
+Botão "🔍 Testar" verifica:
+
+✓ ID válido?
+  → Se inválido: "ID INVÁLIDO! Planilha não encontrada"
+
+✓ Email de serviço tem permissão?
+  → Se sem permissão: "SEM PERMISSÃO! Solicitação deve ser feita ao time Sistemas"
+
+✓ Planilha acessível?
+  → Se sim: "✅ Planilha acessível! ID válido e permissão concedida"
+
+
+FLUXO DE PRODUCAO
+=================
+
+1. TESTE
+   - Configure com ID_TESTE
+   - Clique 🔍 Testar (deve passar)
+   - Rode bot com alguns registros
+   - Verifique se tudo OK
+
+
+2. PREPARACAO PRODUCAO
+   - Solicite ao time de Sistemas: compartilhar planilha ORIGINAL com email
+     Email da conta: tcebot@betha.com.br
+     (Usar email genérico, não pessoal)
+
+   - Aguarde confirmação que foi compartilhada
+
+
+3. VALIDACAO
+   - Na interface, mude ID para ID_PRODUCAO
+   - Clique 🔍 Testar
+   - Deve retornar: "✅ Planilha acessível"
+
+
+4. GO LIVE
+   - Se teste passou, rode bot com algumas cidades
+   - Valide resultados na planilha ORIGINAL
+   - Aumente número de cidades conforme necessário
+
+
+ERRO COMUM: SEM PERMISSÃO
+=========================
+
+Se testar volta "SEM PERMISSÃO":
+
+1. Verifique se email tcebot foi adicionado na planilha original
+   → Abra planilha > COMPARTILHAR (botão topo-direita)
+   → Digite: tcebot@betha.com.br
+   → Dê permissão de EDIÇÃO
+   → Clique Compartilhar
+
+2. Após compartilhar, aguarde 2-3 minutos
+   → Sistemas geralmente leva alguns minutos
+
+3. Tente testar novamente
+
+
+MANUTENÇÃO DE PLANILHAS
+=======================
+
+Se quiser adicionar NOVA planilha:
+
+1. Crie nova planilha no Google Sheets
+2. Copie o ID da URL
+3. Compartilhe com: tcebot@betha.com.br (permissão EDITAR)
+4. Execute bot com novo ID
+5. Antes de rodar, clique 🔍 Testar para validar
+
+
+EMAIL PARA SUPORTE A SISTEMAS
+=============================
+
+Quando precisar solicitar acesso:
+
+---
+
+Olá, Time de Sistemas!
+
+Solicito compartilhamento da planilha para automação:
+Nome da Planilha: [nome_aqui]
+URL: [colar_url_aqui]
+Email: tcebot@betha.com.br
+Permissão: EDIÇÃO (para atualizar dados)
+
+Obrigado!
+
+---
+
+
+RELACAO DE IDs (Para seu arquivo)
+==================================
+
+📋 Planilha: TESTE
+   ID: 1ABC2DEF3GHI456JKL789MNO
+   Status: ✅ Ativo
+   Email: Jhonatan.oliveira@betha.com.br
+
+📋 Planilha: PRODUCAO
+   ID: 9XYZ8WVU7TSR654QPN321OLK
+   Status: ⏳ Aguardando approval
+   Email: tcebot@betha.com.br
+
+
+================================================================================
+Desenvolvido por: Jhonatan Rosa
+Email: Jhonatan.oliveira@betha.com.br
+© 2026 - Todos os direitos reservados
+================================================================================

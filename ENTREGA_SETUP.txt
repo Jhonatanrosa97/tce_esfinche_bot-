@@ -1,0 +1,174 @@
+================================================================================
+  ENTREGA FINAL - BOT TCE E-SFINGE v1.0.0
+================================================================================
+
+ARQUIVOS GERADOS
+================
+
+1. BotTCE-Setup.exe (44 MB)
+   - Instalador Windows profissional
+   - Cliente clica 2x para instalar
+   - Instala tudo em Program Files
+   - Cria atalho no Desktop automaticamente
+
+2. BotTCE.exe (42 MB - opcional)
+   - Versao portatil (sem instalacao)
+   - Execute direto (util para testes)
+
+
+COMO MANDAR PRO CLIENTE
+=======================
+
+OPCAO 1 (Recomendado - Instalador profissional):
+  -> Copie APENAS o arquivo: BotTCE-Setup.exe
+  -> Envie por email ou link de download
+  -> Cliente executa (clique 2x)
+  -> Instalacion automatica
+  -> Atalho criado no Desktop
+  -> Pronto para usar!
+
+
+OPCAO 2 (Rapido - Portatil):
+  -> Copie APENAS o arquivo: BotTCE.exe
+  -> Coloque em uma pasta (ex: C:\BotTCE\)
+  -> Cliente executa direto
+  -> Sem instalacao necessaria
+
+
+PASSO A PASSO ENTREGA COM SETUP.EXE
+===================================
+
+1. Envie para cliente:
+   - BotTCE-Setup.exe  (44 MB)
+   - README.txt        (instrucoes)
+
+2. Cliente faz:
+   - Clique 2x em BotTCE-Setup.exe
+   - Wizard de instalacao abre
+   - Escolhe pasta (padrao: C:\Program Files\Bot TCE E-Sfinge)
+   - Clica "Instalar"
+   - Finalizado!
+   - Atalho aparece no Desktop
+
+3. Para usar:
+   - Clique no atalho do Desktop
+   - OU navegue para pasta de instalacao
+   - OU execute BotTCE.exe diretamente
+
+
+O QUE A INSTALACAO INCLUI
+=========================
+✓ BotTCE.exe (programa)
+✓ config.json (configuracao salva)
+✓ Templates HTML/CSS/JavaScript
+✓ Modulos Python (estao empacotados no exe)
+✓ Credenciais Google (tcebot-*.json)
+
+
+APOS INSTALACAO
+===============
+Cliente precisa apenas de:
+1. Google Chrome (instalar se nao tiver)
+2. Credenciais de prefeitura (para login no TCE)
+3. ID de planilha Google Sheets (copia da URL)
+4. Internet estavel
+
+
+COMO O CLIENTE USA
+==================
+
+Primeira vez:
+1. Clique no atalho "Bot TCE E-Sfinge"
+2. Interface abre em http://localhost:5000
+3. Cole o ID da planilha Google Sheets
+4. Configure meses e numero de cidades
+5. Clique "Rodar Bot Agora"
+6. Login no TCE quando Chrome abrir
+7. Bot comeca a coletar dados automaticamente
+
+Proximas vezes:
+1. Clique no atalho (configuracao ja esta salva)
+2. Configure (se quiser mudar)
+3. Clique "Rodar Bot Agora"
+
+
+DESINSTALAR (Se cliente nao quiser mais)
+========================================
+Windows -> Painel de Controle
+  -> Programas e Recursos
+  -> Procure por "Bot TCE E-Sfinge"
+  -> Clique "Desinstalar"
+  -> Confirma
+  -> Pronto!
+
+
+TAMANHO DO DOWNLOAD
+===================
+BotTCE-Setup.exe: 44 MB (zip com tudo comprimido)
+- Velocidade: Rapido para download
+- Descompacta em ~150-200 MB na instalacao
+
+
+COMPATIBILIDADE
+===============
+✓ Windows 10 64-bit
+✓ Windows 11 64-bit
+✗ Windows 32-bit (nao compativel)
+✗ Mac / Linux (apenas Windows)
+
+
+DADOS DO CLIENTE FICAM SEGUROS?
+===============================
+✓ Config.json fica no PC do cliente (nao envia pra servidor)
+✓ Credenciais Google fica localmente (arquivo .json)
+✓ Bot nao coleta dados pessoais (apenas dados TCE)
+✓ Nenhuma telemetria (nao manda dados pra gente)
+
+
+SE CLIENTE TIVER PROBLEMAS
+==========================
+Peca para ele:
+1. Verificar console (janela preta que abre)
+2. Verificar pasta logs/ (arquivo .log mais recente)
+3. Ler README.txt que vem com o programa
+4. Tentar teste com 5 cidades para isolar problema
+
+
+PROXIMAS ATUALIZACOES
+=====================
+Se fizer mudancas no codigo:
+1. Recompile BotTCE.exe (com PyInstaller)
+2. Recompile BotTCE-Setup.exe (com INNO Setup)
+3. Mande novo Setup.exe pro cliente
+4. Cliente desinstala versao antiga
+5. Instala versao nova
+
+
+RESUMO FINAL PARA ENVIO
+=======================
+Arquivo:  BotTCE-Setup.exe
+Tamanho:  44 MB
+Modo:     Auto-instalavel
+Cliente:  Clique 2x para instalar
+Resultado: Programa pronto para usar
+
+Voce nao precisa mandar:
+✗ Pastas inteiras
+✗ Source code
+✗ Templates soltos
+✗ README longo
+
+Apenas:
+✓ BotTCE-Setup.exe
+
+
+VERSAO PARA DOWNLOAD
+====================
+Nome: Bot TCE E-Sfinge v1.0.0
+Arquivo: BotTCE-Setup.exe
+Tamanho: 44 MB
+Data: Fevereiro 2026
+Status: Testado e Pronto
+
+
+================================================================================

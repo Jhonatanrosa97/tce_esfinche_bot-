@@ -1,0 +1,197 @@
+================================================================================
+                    BOT TCE E-SFINGE - HISTÓRICO DE MELHORIAS
+                          Versão 1.0.0 - Fevereiro 2026
+================================================================================
+
+Bem-vindo! Este arquivo documenta as principais melhorias implementadas no 
+Bot TCE E-Sfinge. O bot foi desenvolvido para automatizar a coleta de dados
+e facilitando seu trabalho com o TCE E-Sfinge.
+
+================================================================================
+                              O QUE MUDOU?
+================================================================================
+
+✅ VERSÃO 1.0.0 (FEVEREIRO 2026)
+
+PROBLEMAS CORRIGIDOS
+─────────────────────────────────────────────────────────────────────────────
+  
+  1. ✅ Erro ao salvar configuração (Permissão negada)
+     → Agora a configuração é salva corretamente na pasta do seu usuário
+     
+  2. ✅ Mensagens de erro confusas da Google Sheets
+     → Mensagens de erro agora são claras e indicam exatamente o problema
+     
+  3. ✅ Função "Testar Planilha" não funcionava
+     → Agora você consegue testar se a planilha está acessível antes de rodar
+     
+  4. ✅ Botão "Fechar Bot" não fechava a janela do Chrome
+     → Agora o botão funciona corretamente e fecha tudo
+     
+  5. ✅ Meses fixos (apenas novembro e dezembro) 
+     → Agora você pode escolher qualquer mês que desejar
+
+
+NOVOS RECURSOS
+─────────────────────────────────────────────────────────────────────────────
+  
+  1. 🆕 Seleção de períodos personalizados
+     → Escolha qualquer mês inicial e final (ex: maio/2025 até setembro/2025)
+     
+  2. 🆕 Limite de cidades para testes
+     → Teste com 5 cidades antes de rodar com todas as 295
+     
+  3. 🆕 Botão "Testar Planilha"
+     → Valide a Google Sheets antes de executar o bot
+     
+  4. 🆕 Botão "Fechar Bot"
+     → Encerre o bot a qualquer momento com segurança
+
+
+================================================================================
+                           COMO USAR O BOT?
+================================================================================
+
+PASSO 1: CONFIGURAR
+─────────────────────────────────────────────────────────────────────────────
+  
+  a) Abra o programa "Bot TCE E-Sfinge" no seu desktop
+  
+  b) Na tela que aparecer, preencha:
+     
+     → Mês Inicial: Digite o mês em formato MM/YYYY
+        Exemplo: 11/2025 (novembro de 2025)
+     
+     → Mês Final: Digite o mês final em formato MM/YYYY
+        Exemplo: 12/2025 (dezembro de 2025)
+     
+     → ID da Planilha Google: Cole o ID da sua planilha
+        (Copie da URL: docs.google.com/spreadsheets/d/[AQUI ESTÁ O ID]/edit)
+     
+     → Máximo de Cidades (opcional): Digite um número para testar
+        Deixe em branco para processar todas as 295 cidades
+  
+  c) Clique em "SALVAR CONFIGURAÇÃO"
+
+
+PASSO 2: TESTAR PLANILHA (IMPORTANTE!)
+─────────────────────────────────────────────────────────────────────────────
+  
+  a) Com a configuração salva, clique em "TESTAR PLANILHA"
+  
+  b) Uma mensagem verde dirá que está tudo certo, ou
+     Uma mensagem vermelha avisará se há algum problema
+  
+  c) Se houver problema:
+     → Verifique o ID da planilha
+     → Certifique-se que compartilhou a planilha com nosso email de serviço
+
+
+PASSO 3: EXECUTAR
+─────────────────────────────────────────────────────────────────────────────
+  
+  a) Clique em "RODAR AGORA"
+  
+  b) Uma janela do Chrome abrirá automaticamente
+  
+  c) O bot entrará no site do TCE E-Sfinge e começará a trabalhar
+  
+  d) Acompanhe o progresso na linha de comando (números crescendo)
+  
+  e) Quando terminar:
+     → Uma mensagem dirá [OK] ou [✅ SUCESSO]
+     → Você verá quantas cidades foram processadas
+
+
+PASSO 4: FECHAR (IMPORTANTE!)
+─────────────────────────────────────────────────────────────────────────────
+  
+  a) Quando terminar, clique em "FECHAR BOT"
+  
+  b) O programa apresentará uma confirmação
+  
+  c) Confirme clicando "OK"
+  
+  d) A janela do Chrome fechará automaticamente
+
+
+================================================================================
+                              DICAS ÚTEIS
+================================================================================
+
+📱 TELA DIVIDIDA
+  → Deixe 2 telas abertas: a interface em uma e o Chrome em outra
+  → Assim você acompanha o progresso enquanto trabalha
+
+🧪 TESTE ANTES DE USAR
+  → Sempre clique em "TESTAR PLANILHA" antes de executar
+  → Comece com 5 cidades para verificar se está tudo certo
+
+⏱️ TEMPO DE EXECUÇÃO
+  → Cada cidade leva aproximadamente 1-2 minutos
+  → 295 cidades = aproximadamente 5-10 horas
+  → Execute em horários fora de seu expediente
+
+💾 RESULTADOS
+  → Os dados são salvos automaticamente na Google Sheets
+  → Um arquivo de logs é criado na pasta do programa
+  → Você pode fechar o programa e retomar depois
+
+
+================================================================================
+                            PROBLEMAS COMUNS
+================================================================================
+
+❌ Erro: "ID INVÁLIDO"
+   → Copie o ID da URL da Google Sheets corretamente
+   → Exemplo URL: docs.google.com/spreadsheets/d/1AYJMoVHSm_Mr16rT.../edit
+   → O ID é só a parte entre /d/ e /edit
+
+❌ Erro: "SEM PERMISSÃO"
+   → Você precisa compartilhar a planilha com: tcebot@seu-dominio.com
+   → Entre em contato com sistemas para adicionar permissão
+
+❌ Chrome não abre
+   → Verifique se você tem Google Chrome instalado
+   → Tente fechar outros programas Chrome que estejam abertos
+
+❌ Programa fecha sozinho
+   → Pode ser falta de conexão internet
+   → Verifique sua conexão e tente novamente
+
+
+================================================================================
+                         INFORMAÇÕES TÉCNICAS
+================================================================================
+
+Versão do Program:            1.0.0
+Data de Lançamento:          Fevereiro 2026
+Compatibilidade:             Windows 7 e superior
+Requisitos:                  Google Chrome, conexão internet, Python 3.13
+Espaço em Disco:             ~500 MB
+Desenvolvedor:               Betha Sistemas
+Suporte:                     tcebot@seu-dominio.com
+
+
+================================================================================
+                              CONTATO/SUPORTE
+================================================================================
+
+Em caso de dúvidas ou problemas:
+
+📧 Email: Jhonatan.oliveira@betha.com.br
+🔧 Suporte: Contate o time de Sistemas Internos
+
+Desculpa por qualquer inconveniente! Estamos sempre melhorando.
+
+
+================================================================================
+                            OBRIGADO POR USAR!
+================================================================================
+
+O Bot TCE E-Sfinge foi desenvolvido para facilitar seu trabalho e economizar
+tempo na coleta de dados. Se tiver sugestões de melhorias, entre em contato!
+
+Bom trabalho! 🚀
+
+================================================================================

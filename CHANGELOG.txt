@@ -1,0 +1,153 @@
+================================================================================
+                    BOT TCE E-SFINGE - REGISTRO DE MUDANCAS
+                          CHANGELOG v1.0.0
+================================================================================
+
+DATA: 24 de Fevereiro de 2026
+VERSAO: 1.0.0 Release Candidate
+
+================================================================================
+PROBLEMAS CORRIGIDOS
+================================================================================
+
+[CRITICO] PermissionError ao salvar config.json
+    - PROBLEMA: Arquivo config.json estava em C:\Program Files (x86)\..., 
+                sem permissão de escrita
+    - SOLUCAO: Mudou config.json para AppData/BotTCE/ (com permissão)
+    - ARQUIVOS: interface.py, main.py
+    - RESULTADO: Agora salva configuração sem erros
+
+[CRITICO] Funcionalidade de teste de planilha não funcionava
+    - PROBLEMA: Botão "🔍 Testar" não tinha nenhuma interação
+    - SOLUCAO: Adicionou função JavaScript testarPlanilha() completa
+    - ARQUIVO: templates/index.html
+    - RESULTADO: Botão agora testa conexão real com Google Sheets
+
+[CRITICO] Interface respondendo com HTTP 400 ao salvar configuração
+    - PROBLEMA: Código duplicado e exception handlers duplicados
+    - SOLUCAO: Removeu código duplicado, organizou exception handling
+    - ARQUIVO: interface.py (function update_config)
+    - RESULTADO: API retorna erros apropriados com mensagens claras
+
+[IMPORTANTE] Bot rodando com meses padrão (11/2025, 12/2025) ignorando entrada
+    - PROBLEMA: main.py procurava config.json no diretório errado
+    - SOLUCAO: Adicionou sys.frozen detection, usa caminho correto por contexto
+    - ARQUIVO: main.py (function load_config)
+    - RESULTADO: Bot agora respeita meses customizados da interface
+
+================================================================================
+NOVAS FUNCIONALIDADES
+================================================================================
+
+[NOVO] Botão "Fechar Bot"
+    - Encerra a interface gracefully
+    - Endpoint: POST /api/fechar-bot
+    - UI: Botão vermelho na interface principal
+    - Comportamento: Confirma encerramento, aguarda 1 segundo, fecha
+
+[NOVO] Logging detalhado com prefixos
+    - [API]: Logs de requisições da interface
+    - [SAVE]: Logs de salvamento de configuração
+    - [TESTE]: Logs de testes de planilha
+    - [CHROME], [LOGIN], [BOT]: Logs de execução do bot
+    - RESULTADO: Fácil rastrear problemas com console.log
+
+[NOVO] Suporte a meses customizados
+    - Usuário pode escolher ANY mês no formato MM/YYYY
+    - Exemplos: 01/2025, 05/2024, 10/2026
+    - Função gerar_meses() cria lista entre inicio e fim
+    - RESULTADO: Flexibilidade total para coleta de dados
+
+================================================================================
+ARQUIVOS MODIFICADOS
+================================================================================
+
+interface.py
+    - Mudou CONFIG_FILE para usar AppData
+    - Adicionou endpoint /api/fechar-bot com graceful shutdown
+    - Melhorou erro handling em update_config()
+    - Adicionou logging [API], [SAVE] detalhado
+
+main.py
+    - Mudou load_config() para procurar em AppData
+    - Adicionou sys.frozen detection para contextos EXE e script
+
+templates/index.html
+    - Adicionou função testarPlanilha() completa
+    - Adicionou botão "❌ Fechar Bot" com estilo CSS
+    - Adicionou classes CSS .btn-close para estilo do botão
+    - Melhorou salvarConfigAsync() com logging [SAVE]
+    - Adicionou função fecharBot() com confirmação
+
+NOVO: CHANGELOG.txt
+    - Este arquivo, documentando todas as mudanças
+
+================================================================================
+COMPILACOES REALIZADAS
+================================================================================
+
+[✓] PyInstaller launcher.spec - Build completo com sucesso
+    - Tempo: ~2-2.5 minutos
+    - Resultado: dist/BotTCE.exe atualizado
+
+[✓] INNO Setup BotTCE.iss - Setup criado com sucesso
+    - Tempo: ~19-20 minutos
+    - Resultado: dist/BotTCE-Setup.exe pronto para distribuição
+
+================================================================================
+TESTES REALIZADOS
+================================================================================
+
+[✓] Salvar configuração com novos meses
+    - Mês inicio: 11/2025, Mês fim: 11/2025
+    - Status: Salvo com sucesso, sem Permission denied
+
+[✓] Testar conexão Google Sheets
+    - ID planilha: 1AYJMoVHSm_Mr16rT-BXbUDn2Rs-4ydPGOzzyRbLfNzw
+    - Status: Conexão bem-sucedida (200 OK)
+
+[✓] Interface carregando corretamente
+    - Chrome abrindo em localhost:5000
+    - Todos campos aparecendo
+    - Botões responsivos
+
+================================================================================
+PROXIMAS ETAPAS RECOMENDADAS
+================================================================================
+
+1. [IMPORTANTE] Testar bot END-TO-END com novos meses
+   - Conjunto: 11/2025 e 12/2025 (já testado)
+   - Próximo: Tentar com 01/2025, 05/2024, etc
+
+2. [IMPORTANTE] Validar dados coletados
+   - Verificar se dados estão corretos na planilha
+   - Comparar com dados manuais
+
+3. [OPCIONAL] Adicionar recurso de agendamento
+   - Task Scheduler ou equivalente
+   - Executar bot automaticamente em horário configurado
+
+4. [OPCIONAL] Melhorar UI/UX
+   - Adicionar indicador de progresso durante execução
+   - Melhorar responsividade em dispositivos menores
+
+================================================================================
+NOTAS IMPORTANTES
+================================================================================
+
+- Config agora salva em: C:\Users\{user}\AppData\Local\BotTCE\config.json
+- Logs salvos em: C:\Users\{user}\AppData\Local\BotTCE\
+- Instalador cria pasta: C:\Program Files (x86)\Bot TCE E-Sfinge\
+- Interface roda em: http://localhost:5000
+- Suporte a Chrome WebDriver automático em 295 municípios
+
+================================================================================
+CONTATO E SUPORTE
+================================================================================
+
+Desenvolvedor: Jhonatan Rosa
+Email comercial: Jhonatan.oliveira@betha.com.br
+Email pessoal: Jhonatan_btm@hotmail.com
+Data última atualização: 24/02/2026 14:55
+
+================================================================================
